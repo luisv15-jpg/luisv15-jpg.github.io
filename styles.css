@@ -215,7 +215,8 @@ h1, h2, h3 { color: var(--ink); margin: 0; font-stretch: 125%; }
 .hero-shots { display: none; }
 
 @media (min-width: 85em) {
-  .content { max-width: 86rem; padding-right: 5rem; }
+  /* Mismo margen a la izquierda y a la derecha; en pantallas muy anchas se centra */
+  .content { max-width: 100rem; margin-inline: auto; padding-left: 4.5rem; padding-right: 4.5rem; }
 
   .hero {
     display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
