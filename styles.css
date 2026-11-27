@@ -211,9 +211,43 @@ h1, h2, h3 { color: var(--ink); margin: 0; font-stretch: 125%; }
   .js .stairs:not(.is-visible) .bar { transform: scaleY(0); }
 }
 
+/* ---------- Pantallas anchas: usar todo el ancho ---------- */
+.hero-shots { display: none; }
+
+@media (min-width: 85em) {
+  .content { max-width: 86rem; padding-right: 5rem; }
+
+  .hero {
+    display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: 3.5rem; align-items: center;
+  }
+  .hero h1 { font-size: clamp(2.5rem, 3.15vw, 4.1rem); max-width: 13ch; }
+  .hero-shots { display: block; position: relative; aspect-ratio: 1 / 0.88; }
+  .hero-shots img {
+    position: absolute; width: 80%;
+    border-radius: 6px; border: 1px solid var(--line); background: var(--white);
+    box-shadow: 0 22px 44px -22px rgba(20, 35, 58, 0.5);
+    transition: transform 0.4s ease;
+  }
+  .hero-shots img:first-child { top: 0; right: 0; }
+  .hero-shots img:last-child { bottom: 0; left: 0; }
+  .hero-shots:hover img:first-child { transform: translate(6px, -6px); }
+  .hero-shots:hover img:last-child { transform: translate(-6px, 6px); }
+
+  .features { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; }
+  .features .feature + .feature { margin-top: 2.4rem; }
+
+  .more { display: grid; grid-template-columns: 1fr 1fr; column-gap: 3.5rem; }
+
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 4.5rem; margin-top: 6.5rem; }
+  .pair > .section { margin-top: 0; }
+  .pair .stack div { grid-template-columns: 10rem 1fr; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .js .stairs .bar,
   .js .stairs:not(.is-visible) .bar { transition: none; transform: none; }
   .shot img { transition: none; }
+  .hero-shots img { transition: none; }
 }
