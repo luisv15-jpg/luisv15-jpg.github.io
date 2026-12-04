@@ -6,10 +6,11 @@
   <meta name="robots" content="noindex">
   <title>Página no encontrada | Luis Abel Vasquez Medina</title>
   <script>
-    // Las demos son apps de una sola página: un enlace directo a una ruta interna
+    // Topitop es una app de una sola página: un enlace directo a una ruta interna
     // (por ejemplo /demos/topitop/carrito) se manda a la demo con ?ruta=… y ella lo restaura.
+    // Velvet no lo necesita: cada página ya existe como archivo.
     (function () {
-      var m = location.pathname.match(/^(\/demos\/[^/]+)\/?(.*)$/);
+      var m = location.pathname.match(/^(\/demos\/topitop)\/?(.*)$/);
       if (m) {
         var extra = location.search ? '&' + location.search.slice(1) : '';
         location.replace(m[1] + '/?ruta=' + encodeURIComponent(m[2]) + extra + location.hash);
