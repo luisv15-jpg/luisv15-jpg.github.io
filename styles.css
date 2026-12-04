@@ -10,6 +10,7 @@
 
   --rail: 22rem;
   --measure: 46rem;
+  --tap: 2.75rem; /* 44px: alto mínimo de lo que se toca con el dedo */
 }
 
 *,
@@ -51,16 +52,17 @@ h1, h2, h3 { color: var(--ink); margin: 0; font-stretch: 125%; }
   background: var(--ink);
   color: #dfe8f3;
 }
-.rail-inner { padding: 2.5rem 1.5rem 2rem; }
+/* En móvil la cabecera es compacta para que los botones del inicio entren en la primera pantalla */
+.rail-inner { padding: 1.75rem 1.5rem 1.25rem; }
 
 .photo {
-  width: 7.5rem; height: 7.5rem; border-radius: 50%;
+  width: 5.5rem; height: 5.5rem; border-radius: 50%;
   border: 4px solid rgba(255, 255, 255, 0.1);
   box-shadow: 0 0 0 1.5px var(--sky);
   object-fit: cover;
 }
 .rail-name {
-  margin: 1.4rem 0 0;
+  margin: 1rem 0 0;
   font-size: 1.6rem; line-height: 1.12; font-weight: 750; font-stretch: 125%;
   color: var(--white);
 }
@@ -69,15 +71,19 @@ h1, h2, h3 { color: var(--ink); margin: 0; font-stretch: 125%; }
 
 .rail-nav { display: none; }
 
-.rail-actions { margin-top: 1.6rem; display: flex; flex-direction: column; align-items: flex-start; gap: 0.55rem; }
-.rail-link { color: #c8d6e6; font-size: 0.95rem; text-decoration: none; }
+.rail-actions { margin-top: 0.75rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.5rem; }
+.rail-link {
+  display: inline-flex; align-items: center; min-height: var(--tap);
+  color: #c8d6e6; font-size: 0.95rem; text-decoration: none;
+}
 .rail-link:hover { color: var(--white); text-decoration: underline; }
 
 .content { padding: 3rem 1.5rem 2rem; max-width: calc(var(--measure) + 3rem); }
 
 /* ---------- Buttons ---------- */
 .btn {
-  display: inline-block; padding: 0.7rem 1.25rem; border-radius: 6px;
+  display: inline-flex; align-items: center; justify-content: center; min-height: var(--tap);
+  padding: 0.7rem 1.25rem; border-radius: 6px;
   font-weight: 650; font-size: 0.98rem; text-decoration: none; line-height: 1.2;
   border: 1.5px solid transparent;
 }
@@ -136,7 +142,9 @@ h1, h2, h3 { color: var(--ink); margin: 0; font-stretch: 125%; }
 .feature h3 { margin-top: 1.3rem; font-size: 1.45rem; font-weight: 750; line-height: 1.2; }
 .feature p { margin: 0.7rem 0 0; max-width: 40rem; }
 .tech { color: var(--muted); font-size: 0.95rem; }
-.links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; font-weight: 600; }
+.feature .links { margin-top: 0.25rem; display: flex; flex-wrap: wrap; gap: 0 1.5rem; font-weight: 600; }
+.links a,
+.contact-links a { display: inline-flex; align-items: center; min-height: var(--tap); }
 
 .more { list-style: none; margin: 3.6rem 0 0; padding: 0; border-top: 1px solid var(--line); }
 .more li { padding: 1.5rem 0; border-bottom: 1px solid var(--line); }
@@ -162,12 +170,12 @@ h1, h2, h3 { color: var(--ink); margin: 0; font-stretch: 125%; }
 /* ---------- Contacto ---------- */
 .contact > p { margin: 1.2rem 0 0; }
 .mail {
-  display: inline-block; margin-top: 1rem;
+  display: inline-block; margin-top: 0.7rem; padding-block: 0.3rem;
   font-size: clamp(1.35rem, 4.4vw, 2.3rem); font-weight: 750; font-stretch: 112%;
   color: var(--ink); text-decoration-thickness: 2px; word-break: break-word;
 }
 .mail:hover { color: var(--steel); }
-.contact-links { display: flex; gap: 1.5rem; font-weight: 600; }
+.contact .contact-links { margin: 0.7rem 0 0; display: flex; flex-wrap: wrap; gap: 0 1.5rem; font-weight: 600; }
 
 .foot { margin-top: 5rem; padding-top: 1.2rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
 
@@ -177,7 +185,7 @@ h1, h2, h3 { color: var(--ink); margin: 0; font-stretch: 125%; }
     display: grid; grid-template-columns: var(--rail) 1fr;
     background: linear-gradient(to right, var(--ink) var(--rail), var(--paper) var(--rail));
   }
-  .btn-light { display: inline-block; }
+  .btn-light { display: inline-flex; }
   .rail { position: sticky; top: 0; height: 100vh; overflow-y: auto; }
   .rail-inner { padding: 3.5rem 2.4rem 2.5rem; min-height: 100%; display: flex; flex-direction: column; }
   .photo { width: 8.5rem; height: 8.5rem; }
@@ -189,9 +197,11 @@ h1, h2, h3 { color: var(--ink); margin: 0; font-stretch: 125%; }
   }
   .rail-nav a:first-child { margin-top: 1rem; }
   .rail-nav a:hover { color: var(--white); }
-  .rail-nav a[aria-current="true"] { color: var(--white); border-left-color: var(--sky); font-weight: 600; }
+  .rail-nav a.is-current { color: var(--white); border-left-color: var(--sky); font-weight: 600; }
 
-  .rail-actions { margin-top: auto; padding-top: 2rem; }
+  .rail-name { margin-top: 1.4rem; }
+  .rail-actions { margin-top: auto; padding-top: 2rem; flex-direction: column; align-items: flex-start; gap: 0.55rem; }
+  .rail-link { min-height: 0; }
 
   .content { padding: 5.5rem 4.5rem 3rem; max-width: 62rem; }
   .section { margin-top: 6.5rem; }
@@ -209,6 +219,25 @@ h1, h2, h3 { color: var(--ink); margin: 0; font-stretch: 125%; }
   .s3 .bar { width: 100%; height: 7.5rem; }
   .step .riser { margin-right: -1.4rem; }
   .js .stairs:not(.is-visible) .bar { transform: scaleY(0); }
+}
+
+/* Laptops bajas (1366x768, 1280x720): la barra completa mide ~835px y no entraba, así que el correo
+   y GitHub quedaban escondidos bajo su propio scroll. Aquí se compacta (~680px) para que entre entera. */
+@media (min-width: 64em) and (max-height: 52.99em) {
+  .rail-inner { padding-top: 2rem; padding-bottom: 1.5rem; }
+  .photo { width: 5.5rem; height: 5.5rem; }
+  .rail-name { margin-top: 1rem; }
+  .rail-nav { margin-top: 1.5rem; }
+  .rail-nav a { padding-block: 0.4rem; }
+  .rail-nav a:first-child { margin-top: 0.6rem; }
+  .rail-actions { padding-top: 1.25rem; }
+}
+
+/* El botón del CV ya está fijo en la barra lateral: el del inicio sobraría en la misma pantalla.
+   Solo se oculta cuando la barra se ve entera (43em = 688px, la barra compacta mide ~680px); en
+   ventanas más bajas su botón queda cortado y el del inicio sigue haciendo falta. */
+@media (min-width: 64em) and (min-height: 43em) {
+  .hero-cv { display: none; }
 }
 
 /* ---------- Pantallas anchas: usar todo el ancho ---------- */
@@ -235,8 +264,19 @@ h1, h2, h3 { color: var(--ink); margin: 0; font-stretch: 125%; }
   .hero-shots:hover img:first-child { transform: translate(6px, -6px); }
   .hero-shots:hover img:last-child { transform: translate(-6px, 6px); }
 
-  .features { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; }
-  .features .feature + .feature { margin-top: 2.4rem; }
+  .features { display: grid; grid-template-columns: 1fr 1fr; column-gap: 3.5rem; row-gap: 4rem; margin-top: 2.4rem; }
+  .features .feature,
+  .features .feature + .feature { margin-top: 0; }
+  /* El primer proyecto ocupa la fila entera: captura a la izquierda (del ancho de una columna,
+     así sirve el mismo sizes) y texto a la derecha. La última fila es 1fr para que la captura,
+     más alta que el texto, no separe los párrafos. */
+  .feature-lead {
+    grid-column: 1 / -1;
+    display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto auto 1fr; column-gap: 3.5rem;
+  }
+  .feature-lead .shot { grid-row: 1 / -1; align-self: start; }
+  .feature-lead > :not(.shot) { grid-column: 2; }
+  .feature-lead h3 { margin-top: 0; }
 
   .more { display: grid; grid-template-columns: 1fr 1fr; column-gap: 3.5rem; }
 

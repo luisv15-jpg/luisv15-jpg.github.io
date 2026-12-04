@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -29,7 +29,10 @@
   <div class="layout">
     <aside class="rail">
       <div class="rail-inner">
-        <img class="photo" src="assets/img/luis.jpg" width="560" height="560" alt="Foto de Luis Abel Vasquez Medina">
+        <img class="photo" src="assets/img/luis.jpg"
+             srcset="assets/img/luis-280.jpg 280w, assets/img/luis.jpg 560w"
+             sizes="(min-width: 64em) 8.5rem, 5.5rem"
+             width="560" height="560" alt="Foto de Luis Abel Vasquez Medina">
         <p class="rail-name">Luis Abel<br>Vasquez Medina</p>
         <p class="rail-role">Desarrollador Full Stack</p>
         <p class="rail-place">Lima, Perú</p>
@@ -63,12 +66,21 @@
         </p>
         <div class="hero-actions">
           <a class="btn btn-dark" href="mailto:luisabelvas@gmail.com">Escríbeme</a>
-          <a class="btn btn-outline" href="assets/CV_Luis_Abel_Vasquez_Medina.pdf" download>Descargar CV</a>
+          <a class="btn btn-outline hero-cv" href="assets/CV_Luis_Abel_Vasquez_Medina.pdf" download>Descargar CV</a>
         </div>
         </div>
+        <!-- Las capturas llevan el mismo srcset y sizes que las de Proyectos: así el navegador elige
+             el mismo archivo para ambas y lo descarga una sola vez. Van con loading="lazy" porque en
+             pantallas angostas están ocultas: así no se descargan antes de llegar a Proyectos. -->
         <a class="hero-shots" href="#proyectos" aria-label="Ver proyectos">
-          <img src="assets/img/velvet.jpg" width="1200" height="750" alt="">
-          <img src="assets/img/topitop.jpg" width="1200" height="750" alt="">
+          <img src="assets/img/velvet.jpg"
+               srcset="assets/img/velvet-800.jpg 800w, assets/img/velvet.jpg 1200w"
+               sizes="(min-width: 125em) 44rem, (min-width: 85em) 35vw, (min-width: 64em) calc(100vw - 31rem), (min-width: 49em) 46rem, calc(100vw - 3rem)"
+               width="1200" height="750" loading="lazy" alt="">
+          <img src="assets/img/optimizador-cortes.jpg"
+               srcset="assets/img/optimizador-cortes-800.jpg 800w, assets/img/optimizador-cortes.jpg 1200w"
+               sizes="(min-width: 125em) 44rem, (min-width: 85em) 35vw, (min-width: 64em) calc(100vw - 31rem), (min-width: 49em) 46rem, calc(100vw - 3rem)"
+               width="1200" height="750" loading="lazy" alt="">
         </a>
       </section>
 
@@ -104,10 +116,15 @@
       <section id="proyectos" class="section">
         <h2>Proyectos</h2>
 
+        <!-- Todas las capturas llevan el mismo sizes: en pantallas anchas cada una mide una columna,
+             también la del primer proyecto, que ocupa la fila entera con el texto al lado. -->
         <div class="features">
-        <article class="feature">
+        <article class="feature feature-lead">
           <a class="shot" href="demos/velvet/">
-            <img src="assets/img/velvet.jpg" width="1200" height="750" loading="lazy" alt="Página de inicio de la tienda Velvet">
+            <img src="assets/img/velvet.jpg"
+                 srcset="assets/img/velvet-800.jpg 800w, assets/img/velvet.jpg 1200w"
+                 sizes="(min-width: 125em) 44rem, (min-width: 85em) 35vw, (min-width: 64em) calc(100vw - 31rem), (min-width: 49em) 46rem, calc(100vw - 3rem)"
+                 width="1200" height="750" loading="lazy" alt="Página de inicio de la tienda Velvet">
           </a>
           <h3>Velvet, tienda de ropa en AWS</h3>
           <p>
@@ -124,8 +141,111 @@
         </article>
 
         <article class="feature">
+          <a class="shot" href="demos/optimizador-cortes/">
+            <img src="assets/img/optimizador-cortes.jpg"
+                 srcset="assets/img/optimizador-cortes-800.jpg 800w, assets/img/optimizador-cortes.jpg 1200w"
+                 sizes="(min-width: 125em) 44rem, (min-width: 85em) 35vw, (min-width: 64em) calc(100vw - 31rem), (min-width: 49em) 46rem, calc(100vw - 3rem)"
+                 width="1200" height="750" loading="lazy" alt="Plano de corte de un ropero en planchas de melamina, junto a la lista de piezas">
+          </a>
+          <h3>Despiece, optimizador de cortes de melamina</h3>
+          <p>
+            Calcula cómo cortar las piezas de un mueble en planchas de melamina usando solo cortes de lado a lado,
+            los que hace una seccionadora. Prueba 72 combinaciones de orden y heurística en un Web Worker y entrega
+            las planchas necesarias, el aprovechamiento, los metros de tapacanto, el costo y una hoja de corte para imprimir.
+          </p>
+          <p class="tech">React, TypeScript, Web Workers, SVG, Zod, Vitest</p>
+          <p class="links">
+            <a href="demos/optimizador-cortes/">Ver demo</a>
+            <a href="https://github.com/luisv15-jpg/optimizador-cortes">Ver código</a>
+          </p>
+        </article>
+
+        <article class="feature">
+          <a class="shot" href="demos/editor-flujos-bot/">
+            <img src="assets/img/editor-flujos-bot.jpg"
+                 srcset="assets/img/editor-flujos-bot-800.jpg 800w, assets/img/editor-flujos-bot.jpg 1200w"
+                 sizes="(min-width: 125em) 44rem, (min-width: 85em) 35vw, (min-width: 64em) calc(100vw - 31rem), (min-width: 49em) 46rem, calc(100vw - 3rem)"
+                 width="1200" height="750" loading="lazy" alt="Flujo de pedidos de una pollería en el lienzo, con el simulador de chat abierto">
+          </a>
+          <h3>Editor de flujos para chatbots</h3>
+          <p>
+            Para diseñar la conversación de un bot de atención: un lienzo de nodos hecho sin librerías, un lenguaje
+            de expresiones propio que no usa eval y un simulador que recorre el flujo paso a paso. El motor es
+            TypeScript puro y avisa de nodos inalcanzables, variables sin definir y bucles que nunca esperan al cliente.
+          </p>
+          <p class="tech">React, TypeScript, Zustand, Zod, SVG, Vitest</p>
+          <p class="links">
+            <a href="demos/editor-flujos-bot/">Ver demo</a>
+            <a href="https://github.com/luisv15-jpg/editor-flujos-bot">Ver código</a>
+          </p>
+        </article>
+
+        <article class="feature">
+          <a class="shot" href="demos/visor-explain/">
+            <img src="assets/img/visor-explain.jpg"
+                 srcset="assets/img/visor-explain-800.jpg 800w, assets/img/visor-explain.jpg 1200w"
+                 sizes="(min-width: 125em) 44rem, (min-width: 85em) 35vw, (min-width: 64em) calc(100vw - 31rem), (min-width: 49em) 46rem, calc(100vw - 3rem)"
+                 width="1200" height="750" loading="lazy" alt="Plan de una consulta lenta de PostgreSQL en árbol, con el tiempo propio de cada nodo">
+          </a>
+          <h3>Visor de planes de PostgreSQL</h3>
+          <p>
+            Lee la salida de EXPLAIN ANALYZE, en JSON o en el texto de psql, y muestra en qué parte de una consulta
+            se va el tiempo: árbol con el tiempo propio de cada nodo, gráfico de llamas y diagnósticos en español.
+            Compara el plan antes y después de crear un índice, y todo se procesa en el navegador.
+          </p>
+          <p class="tech">React, TypeScript, SVG, PostgreSQL, Vitest</p>
+          <p class="links">
+            <a href="demos/visor-explain/">Ver demo</a>
+            <a href="https://github.com/luisv15-jpg/visor-explain">Ver código</a>
+          </p>
+        </article>
+
+        <article class="feature">
+          <a class="shot" href="demos/comprobantes-electronicos/">
+            <img src="assets/img/comprobantes-electronicos.jpg"
+                 srcset="assets/img/comprobantes-electronicos-800.jpg 800w, assets/img/comprobantes-electronicos.jpg 1200w"
+                 sizes="(min-width: 125em) 44rem, (min-width: 85em) 35vw, (min-width: 64em) calc(100vw - 31rem), (min-width: 49em) 46rem, calc(100vw - 3rem)"
+                 width="1200" height="750" loading="lazy" alt="Formulario de una factura con su vista previa en A4 y el código QR">
+          </a>
+          <h3>Emisor de comprobantes electrónicos</h3>
+          <p>
+            Boletas y facturas de prueba con el IGV y el ICBPER calculados con aritmética decimal exacta, validación
+            de RUC y DNI, monto en letras, el XML UBL 2.1 con la estructura de SUNAT, el QR y la versión impresa en A4
+            o ticket. Es una demo: no envía nada a SUNAT ni firma el XML.
+          </p>
+          <p class="tech">React, TypeScript, big.js, Zod, XML UBL 2.1, Vitest</p>
+          <p class="links">
+            <a href="demos/comprobantes-electronicos/">Ver demo</a>
+            <a href="https://github.com/luisv15-jpg/comprobantes-electronicos">Ver código</a>
+          </p>
+        </article>
+
+        <article class="feature">
+          <a class="shot" href="demos/sistema-turnos/#/demo">
+            <img src="assets/img/sistema-turnos.jpg"
+                 srcset="assets/img/sistema-turnos-800.jpg 800w, assets/img/sistema-turnos.jpg 1200w"
+                 sizes="(min-width: 125em) 44rem, (min-width: 85em) 35vw, (min-width: 64em) calc(100vw - 31rem), (min-width: 49em) 46rem, calc(100vw - 3rem)"
+                 width="1200" height="750" loading="lazy" alt="Kiosko, dos ventanillas y la pantalla de llamado funcionando a la vez">
+          </a>
+          <h3>Sistema de turnos con pantalla de llamado</h3>
+          <p>
+            Ticketera con kiosko, ventanillas y una pantalla de TV que llama los turnos con voz, sincronizados entre
+            pestañas. El estado se reconstruye a partir de una lista de eventos, y Web Locks evita que dos ventanillas
+            llamen el mismo turno. Está hecho sin framework.
+          </p>
+          <p class="tech">TypeScript, BroadcastChannel, Web Locks, Web Audio, Vitest</p>
+          <p class="links">
+            <a href="demos/sistema-turnos/#/demo">Ver demo</a>
+            <a href="https://github.com/luisv15-jpg/sistema-turnos">Ver código</a>
+          </p>
+        </article>
+
+        <article class="feature">
           <a class="shot" href="demos/topitop/">
-            <img src="assets/img/topitop.jpg" width="1200" height="750" loading="lazy" alt="Portada de la tienda virtual navideña de Topitop">
+            <img src="assets/img/topitop.jpg"
+                 srcset="assets/img/topitop-800.jpg 800w, assets/img/topitop.jpg 1200w"
+                 sizes="(min-width: 125em) 44rem, (min-width: 85em) 35vw, (min-width: 64em) calc(100vw - 31rem), (min-width: 49em) 46rem, calc(100vw - 3rem)"
+                 width="1200" height="750" loading="lazy" alt="Portada de la tienda virtual navideña de Topitop">
           </a>
           <h3>Tienda Topitop</h3>
           <p>
@@ -190,10 +310,10 @@
         </p>
       </section>
 
-      <footer class="foot">© 2026 Luis Abel Vasquez Medina</footer>
+      <footer class="foot">© <span data-year>2026</span> Luis Abel Vasquez Medina</footer>
     </main>
   </div>
 
-  <script src="main.js?v=4" defer></script>
+  <script src="main.js?v=5" defer></script>
 </body>
 </html>
