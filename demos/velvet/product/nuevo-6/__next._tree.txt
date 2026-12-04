@@ -1,0 +1,6 @@
+:HL["/demos/velvet/_next/static/chunks/0a.g64rgkzh0v.css","style"]
+:HL["/demos/velvet/_next/static/chunks/0i~verh8.at9y.css","style"]
+:HL["/demos/velvet/_next/static/chunks/17gptakk9jbkz.css","style"]
+:HL["/demos/velvet/_next/static/media/83afe278b6a6bb3c-s.p.0q-301v4kxxnr.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demos/velvet/_next/static/chunks/0aa15~yz639lt.css","style"]
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"product","param":null,"prefetchHints":0,"slots":{"children":{"name":"id","param":{"type":"d","key":"nuevo-6","siblings":null},"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}}}},"staleTime":300,"buildId":"B02IzNi9mlQsUAhOL27wE"}

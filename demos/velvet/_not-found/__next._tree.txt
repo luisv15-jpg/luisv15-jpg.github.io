@@ -1,0 +1,4 @@
+:HL["/demos/velvet/_next/static/chunks/0a.g64rgkzh0v.css","style"]
+:HL["/demos/velvet/_next/static/chunks/0i~verh8.at9y.css","style"]
+:HL["/demos/velvet/_next/static/chunks/17gptakk9jbkz.css","style"]
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"/_not-found","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}},"staleTime":300,"buildId":"B02IzNi9mlQsUAhOL27wE"}
